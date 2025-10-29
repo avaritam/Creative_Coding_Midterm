@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Sketches Test</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+<style>
+@font-face {
+  font-family: 'RoyalAvenue';
+  src: url('RoyalAvenueDemo.otf') format('opentype');
+}
+
+body { 
+  margin:0; 
+  background:#0f1423; 
+  color:white; 
+  text-align:center; 
+  font-family:'RoyalAvenue', Arial, sans-serif; 
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+.sketch-block { 
+  margin:40px auto; 
+}
+
+.instructions { 
+  margin-top:10px; 
+  font-size:14px; 
+  color:#FFFFFF; 
+  display:inline-block;
+  position:relative;
+  animation: wiggle 2.8s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: translate(0px, 0px); }
+  25% { transform: translate(2px, -3px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(1px, -2px); }
+}
+
+canvas { 
+  display:block; 
+  margin:0 auto; 
+}
+
+.next-button {
+  padding:12px 30px;
+  font-size:18px;
+  cursor:pointer;
+  font-family:'RoyalAvenue', Arial, sans-serif;
+  background: linear-gradient(135deg, #1b1f35, #2a2d50);
+  color:white;
+  border:none;
+  border-radius:30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position:fixed;
+  z-index:10;
+}
+.next-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  background: linear-gradient(135deg, #2a2d50, #3b3f6a);
+}
+.next-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<button id="backButton" class="next-button" onclick="window.location.href='index.html'">Back to Landing Page</button>
+
+<div class="sketch-block">
+  <div id="sketch1Container"></div>
+  <div class="instructions">Click inside box to draw butterflies, hold/drag corner to move/edit box, hold/drag anywhere inside box to move</div>
+</div>
+<div class="sketch-block">
+  <div id="sketch2Container"></div>
+  <div class="instructions">Click to randomize the colors</div>
+</div>
+
+<button id="nextButton" class="next-button" onclick="window.location.href='page2.html'">Go to Next Page</button>
+
+<script src="sketchPage1.js"></script>
+
+<script>
+function bounceButton(button, side) {
+  let startY = Math.random() * (window.innerHeight - button.offsetHeight)
+  let speedY = (Math.random() * 1.5 + 0.5) * (Math.random() > 0.5 ? 1 : -1)
+  let xPos = side === 'left' ? 40 : window.innerWidth - button.offsetWidth - 40
+
+  function move() {
+    startY += speedY
+    if (startY <= 20 || startY + button.offsetHeight >= window.innerHeight - 20) speedY *= -1
+    button.style.top = startY + 'px'
+    button.style.left = xPos + 'px'
+    requestAnimationFrame(move)
+  }
+  move()
+}
+
+let backButton = document.getElementById('backButton')
+let nextButton = document.getElementById('nextButton')
+
+bounceButton(backButton, 'left')
+bounceButton(nextButton, 'right')
+</script>
+
+</body>
+</html>

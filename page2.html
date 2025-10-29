@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Sketch Centered</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+<style>
+@font-face {
+  font-family: 'RoyalAvenue';
+  src: url('RoyalAvenueDemo.otf') format('opentype');
+}
+
+body { 
+  margin:0; 
+  background:#0f1423; 
+  color:white; 
+  font-family:'RoyalAvenue', Arial, sans-serif; 
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+.canvas-container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.instructions { 
+  margin-top:10px; 
+  font-size:14px; 
+  color:#FFFFFF; 
+  display:inline-block;
+  position:relative;
+  animation: wiggleText 2.8s ease-in-out infinite;
+}
+
+@keyframes wiggleText {
+  0%, 100% { transform: translate(0px, 0px); }
+  25% { transform: translate(2px, 0px); }
+  50% { transform: translate(-2px, 0px); }
+  75% { transform: translate(1px, 0px); }
+}
+
+canvas { 
+  display:block; 
+  margin:20px auto; 
+}
+
+.next-button {
+  padding:12px 30px;
+  font-size:18px;
+  cursor:pointer;
+  font-family:'RoyalAvenue', Arial, sans-serif;
+  background: linear-gradient(135deg, #1b1f35, #2a2d50);
+  color:white;
+  border:none;
+  border-radius:30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position:fixed;
+  z-index:10;
+}
+.next-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  background: linear-gradient(135deg, #2a2d50, #3b3f6a);
+}
+.next-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<button id="backButton" class="next-button">Back to Previous Page</button>
+
+<div class="canvas-container">
+  <div id="sketch3Container"></div>
+  <div class="instructions">Click inside the canvas to interact with the sketch</div>
+</div>
+
+<button id="nextButton" class="next-button">Go to Last Page</button>
+
+<script src="sketchPage2.js"></script>
+
+<script>
+window.addEventListener('load', () => {
+
+  let backButton = document.getElementById('backButton')
+  let nextButton = document.getElementById('nextButton')
+
+  backButton.onclick = () => window.location.href='page1.html'
+  nextButton.onclick = () => window.location.href='lastpage.html'
+
+  function bounceButtonX(button, fixedY) {
+    let startX = Math.random() * (window.innerWidth - button.offsetWidth)
+    let speedX = (Math.random() * 1.5 + 0.5) * (Math.random() > 0.5 ? 1 : -1)
+
+    function move() {
+      startX += speedX
+      if (startX <= 20 || startX + button.offsetWidth >= window.innerWidth - 20) speedX *= -1
+      button.style.left = startX + 'px'
+      button.style.top = fixedY + 'px'
+      requestAnimationFrame(move)
+    }
+    move()
+  }
+
+  bounceButtonX(backButton, 40) // top button (Back)
+  bounceButtonX(nextButton, window.innerHeight - 80) // bottom button (Next)
+})
+</script>
+
+</body>
+</html>
